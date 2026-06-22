@@ -1,0 +1,204 @@
+interview-ai-platform/
+│
+├── backend/                          # Spring Boot Application
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/interviewai/
+│   │   │   │   ├── InterviewAiApplication.java
+│   │   │   │   ├── controller/
+│   │   │   │   │   ├── AuthController.java
+│   │   │   │   │   ├── InterviewController.java
+│   │   │   │   │   ├── ResumeController.java
+│   │   │   │   │   └── AnalyticsController.java
+│   │   │   │   ├── service/
+│   │   │   │   │   ├── AuthService.java
+│   │   │   │   │   ├── InterviewService.java
+│   │   │   │   │   ├── ResumeService.java
+│   │   │   │   │   ├── AIServiceClient.java
+│   │   │   │   │   └── AnalyticsService.java
+│   │   │   │   ├── repository/
+│   │   │   │   │   ├── UserRepository.java
+│   │   │   │   │   ├── InterviewRepository.java
+│   │   │   │   │   ├── ResumeRepository.java
+│   │   │   │   │   └── InterviewQaRepository.java
+│   │   │   │   ├── entity/
+│   │   │   │   │   ├── User.java
+│   │   │   │   │   ├── Interview.java
+│   │   │   │   │   ├── Resume.java
+│   │   │   │   │   └── InterviewQa.java
+│   │   │   │   ├── dto/
+│   │   │   │   │   ├── request/
+│   │   │   │   │   │   ├── LoginRequest.java
+│   │   │   │   │   │   ├── RegisterRequest.java
+│   │   │   │   │   │   ├── StartInterviewRequest.java
+│   │   │   │   │   │   └── SubmitAnswerRequest.java
+│   │   │   │   │   └── response/
+│   │   │   │   │       ├── AuthResponse.java
+│   │   │   │   │       ├── InterviewResponse.java
+│   │   │   │   │       ├── QuestionResponse.java
+│   │   │   │   │       └── FeedbackResponse.java
+│   │   │   │   ├── security/
+│   │   │   │   │   ├── JwtTokenProvider.java
+│   │   │   │   │   ├── JwtAuthenticationFilter.java
+│   │   │   │   │   ├── SecurityConfig.java
+│   │   │   │   │   └── CustomUserDetailsService.java
+│   │   │   │   ├── config/
+│   │   │   │   │   ├── AppConfig.java
+│   │   │   │   │   ├── OpenAIConfig.java
+│   │   │   │   │   └── WebConfig.java
+│   │   │   │   └── exception/
+│   │   │   │       ├── GlobalExceptionHandler.java
+│   │   │   │       ├── ResourceNotFoundException.java
+│   │   │   │       └── ApiException.java
+│   │   │   └── resources/
+│   │   │       ├── application.properties
+│   │   │       ├── application-dev.properties
+│   │   │       └── application-prod.properties
+│   │   └── test/
+│   │       └── java/com/interviewai/
+│   │           ├── InterviewServiceTest.java
+│   │           └── AIServiceClientTest.java
+│   ├── pom.xml
+│   └── Dockerfile
+│
+├── ai-service/                       # Python AI Service
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py                   # FastAPI entry point
+│   │   ├── routes/
+│   │   │   ├── __init__.py
+│   │   │   ├── interview.py          # /generate-question, /evaluate
+│   │   │   └── resume.py             # /parse-resume
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── openai_service.py     # OpenAI API calls
+│   │   │   ├── prompt_service.py     # Prompt templates
+│   │   │   ├── scoring_service.py    # Evaluation logic
+│   │   │   └── resume_parser.py      # PDF parsing
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── schemas.py            # Pydantic models
+│   │   │   └── interview_state.py    # Conversation memory
+│   │   ├── prompts/
+│   │   │   ├── __init__.py
+│   │   │   ├── system_prompts.py     # Role-specific prompts
+│   │   │   ├── follow_up_prompts.py
+│   │   │   └── evaluation_prompts.py
+│   │   └── utils/
+│   │       ├── __init__.py
+│   │       ├── text_processor.py
+│   │       └── rate_limiter.py
+│   ├── tests/
+│   │   ├── test_openai_service.py
+│   │   ├── test_scoring.py
+│   │   └── test_resume_parser.py
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env.example
+│
+├── frontend/                         # Angular Application
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── core/
+│   │   │   │   ├── guards/
+│   │   │   │   │   ├── auth.guard.ts
+│   │   │   │   │   └── interview.guard.ts
+│   │   │   │   ├── interceptors/
+│   │   │   │   │   └── auth.interceptor.ts
+│   │   │   │   └── services/
+│   │   │   │       ├── api.service.ts
+│   │   │   │       ├── auth.service.ts
+│   │   │   │       └── websocket.service.ts (future)
+│   │   │   ├── shared/
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── loading-spinner/
+│   │   │   │   │   ├── error-toast/
+│   │   │   │   │   └── progress-bar/
+│   │   │   │   └── pipes/
+│   │   │   ├── features/
+│   │   │   │   ├── auth/
+│   │   │   │   │   ├── login/
+│   │   │   │   │   │   ├── login.component.ts
+│   │   │   │   │   │   ├── login.component.html
+│   │   │   │   │   │   └── login.component.css
+│   │   │   │   │   └── register/
+│   │   │   │   │       ├── register.component.ts
+│   │   │   │   │       ├── register.component.html
+│   │   │   │   │       └── register.component.css
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   ├── dashboard.component.ts
+│   │   │   │   │   ├── dashboard.component.html
+│   │   │   │   │   └── dashboard.component.css
+│   │   │   │   ├── resume/
+│   │   │   │   │   ├── upload/
+│   │   │   │   │   │   ├── upload.component.ts
+│   │   │   │   │   │   └── upload.component.html
+│   │   │   │   │   └── analysis/
+│   │   │   │   │       ├── analysis.component.ts
+│   │   │   │   │       └── analysis.component.html
+│   │   │   │   ├── interview/
+│   │   │   │   │   ├── setup/
+│   │   │   │   │   │   ├── setup.component.ts
+│   │   │   │   │   │   └── setup.component.html
+│   │   │   │   │   ├── session/
+│   │   │   │   │   │   ├── session.component.ts
+│   │   │   │   │   │   ├── session.component.html
+│   │   │   │   │   │   └── session.component.css
+│   │   │   │   │   └── results/
+│   │   │   │   │       ├── results.component.ts
+│   │   │   │   │       └── results.component.html
+│   │   │   │   └── analytics/
+│   │   │   │       ├── analytics.component.ts
+│   │   │   │       ├── analytics.component.html
+│   │   │   │       └── charts/
+│   │   │   │           └── skill-chart.component.ts
+│   │   │   └── app-routing.module.ts
+│   │   │   └── app.component.ts
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   └── icons/
+│   │   ├── environments/
+│   │   │   ├── environment.ts
+│   │   │   └── environment.prod.ts
+│   │   ├── styles/
+│   │   │   ├── variables.css
+│   │   │   └── global.css
+│   │   ├── index.html
+│   │   └── main.ts
+│   ├── angular.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── Dockerfile
+│
+├── database/
+│   ├── migrations/
+│   │   ├── V001__initial_schema.sql
+│   │   ├── V002__add_analytics_table.sql
+│   │   └── V003__add_indexes.sql
+│   ├── seeds/
+│   │   └── sample_questions.sql
+│   └── docker-compose.postgres.yml
+│
+├── docker/
+│   ├── docker-compose.yml              # Local development
+│   ├── docker-compose.prod.yml         # Production
+│   └── .env.docker
+│
+├── docs/
+│   ├── 01_prd.md
+│   ├── 02_technical_architecture.md
+│   ├── 03_database_schema.sql
+│   ├── 04_api_contract.yaml
+│   ├── 05_timeline.md
+│   ├── 06_security.md
+│   ├── 07_testing_strategy.md
+│   └── 08_deployment_plan.md
+│
+├── scripts/
+│   ├── setup.sh                        # Local setup script
+│   ├── backup_db.sh
+│   └── seed_data.py
+│
+├── .gitignore
+├── README.md
+└── Makefile                           # Common commands
