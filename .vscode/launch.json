@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-InterviewaiApplication<interviewai>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.interviewai.InterviewaiApplication",
+            "projectName": "interviewai",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
